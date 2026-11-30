@@ -6,4 +6,6 @@ public class User {
 	private UUID id;
 	
 	private String firstName;
+	
+	private String lastName;
 }
