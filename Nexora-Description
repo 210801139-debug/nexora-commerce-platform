@@ -1,0 +1,13 @@
+Nexora — Distributed E-Commerce Platform
+
+Nexora is a modern, event-driven e-commerce platform built using Java, Spring Boot, Apache Kafka, and Microservices Architecture.
+
+The platform simulates a real-world e-commerce ecosystem with independently deployable services for product management, order processing, inventory management, payment processing, and customer notifications.
+
+It leverages Apache Kafka for asynchronous, event-driven communication between services, enabling loosely coupled workflows, scalability, and resilience.
+
+The project focuses on implementing real-world distributed systems concepts, including service-to-service communication, event-driven architecture, transaction management, fault tolerance, idempotency, eventual consistency, and distributed data management.
+
+Technology Stack: Java 21 · Spring Boot · Spring Cloud · Apache Kafka · PostgreSQL · Maven · Docker · REST APIs
+
+Objective: Build a scalable, reliable, and production-oriented e-commerce platform while exploring the engineering challenges involved in designing and operating distributed microservices.
