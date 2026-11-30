@@ -1,5 +1,8 @@
 package com.app.ecom.dto;
 
-public class User {
+import java.util.UUID;
 
+public class User {
+	private UUID id;
+	
 }
