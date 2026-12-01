@@ -44,7 +44,7 @@ public class UserT {
 	private String email;
 
 	@NotBlank
-	private Long phone;
+	private String phone;
 
 	private UserRole role = UserRole.CUSTOMER;
 
