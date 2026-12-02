@@ -1,13 +1,13 @@
-package com.app.ecom;
+package com.nexora.commerce;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Application {
+public class NexoraCommerceApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(Application.class, args);
+		SpringApplication.run(NexoraCommerceApplication.class, args);
 	}
 
 }
