@@ -1,1 +1,15 @@
+/target/
 /.metadata/
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+
+### Eclipse ###
+.classpath
+.project
+.settings/
+.springBeans
+
+### VS Code ###
+.vscode/
