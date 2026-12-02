@@ -3,7 +3,6 @@ package com.app.ecom.controller;
 import java.util.List;
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,52 +18,43 @@ import com.app.ecom.dto.User;
 import com.app.ecom.service.UserService;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
 
-	private UserService userService;
+	private final UserService userService;
 
-	@Autowired
 	public UserController(UserService userServiceArg) {
-		super();
 		this.userService = userServiceArg;
 	}
 
-	@PostMapping("/")
+	@PostMapping
 	public ResponseEntity<User> createUser(@Valid @RequestBody User user) {
-		return ResponseEntity.ok(userService.createUser(user));
+		return ResponseEntity.status(201).body(userService.createUser(user));
 	}
 
-	@GetMapping("/")
+	@GetMapping
 	public ResponseEntity<List<User>> getAllUsers() {
 		return ResponseEntity.ok(userService.getAllUsers());
 	}
 
-	@GetMapping("/{UserId}")
-	public ResponseEntity<User> getUserById(@Valid @NotBlank @PathVariable UUID UserId) throws UserNotFoundException {
-		return ResponseEntity.ok(userService.getUsersById(UserId));
+	@GetMapping("/{userId}")
+	public ResponseEntity<User> getUserById(@PathVariable UUID userId) throws UserNotFoundException {
+		return ResponseEntity.ok(userService.getUsersById(userId));
 	}
-	
-	@DeleteMapping("/{UserId}")
-	public ResponseEntity<Void> DeleteUserById(@Valid @NotBlank @PathVariable  UUID UserId) throws UserNotFoundException {
-		
-		if(userService.deleteUserById(UserId))
+
+	@DeleteMapping("/{userId}")
+	public ResponseEntity<Void> deleteUserById(@PathVariable UUID userId) throws UserNotFoundException {
+		if (userService.deleteUserById(userId)) {
 			return ResponseEntity.noContent().build();
-		else
-			return ResponseEntity.notFound().build();
-	}
-	
-	@PutMapping("/{id}")
-	public ResponseEntity<User> updateUser(
-	        @PathVariable UUID id,
-	        @Valid @RequestBody User user) {
-		
-		User updatedUser=userService.updateUserById(id,user);
-
-	    return ResponseEntity.ok(updatedUser);
+		}
+		return ResponseEntity.notFound().build();
 	}
 
+	@PutMapping("/{userId}")
+	public ResponseEntity<User> updateUser(@PathVariable UUID userId, @Valid @RequestBody User user)
+			throws UserNotFoundException {
+		return ResponseEntity.ok(userService.updateUserById(userId, user));
+	}
 }
