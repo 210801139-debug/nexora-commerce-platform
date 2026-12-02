@@ -1,4 +1,4 @@
-package com.nexora.commerce.user.entity;
+package com.nexora.commerce.entity;
 
 import java.util.UUID;
 
@@ -10,11 +10,11 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Entity
+@Entity(name="adderss_table")
 @NoArgsConstructor
 @Getter
 @Setter
-public class Address {
+public class AddressT {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.UUID)

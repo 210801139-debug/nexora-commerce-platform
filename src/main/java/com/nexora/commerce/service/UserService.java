@@ -1,10 +1,10 @@
-package com.nexora.commerce.user.service;
+package com.nexora.commerce.service;
 
 import java.util.List;
 import java.util.UUID;
 
-import com.nexora.commerce.user.UserNotFoundException;
-import com.nexora.commerce.user.dto.UserDto;
+import com.nexora.commerce.dto.UserDto;
+import com.nexora.commerce.exceptions.UserNotFoundException;
 
 import jakarta.validation.Valid;
 

@@ -1,4 +1,4 @@
-package com.nexora.commerce.user.controller;
+package com.nexora.commerce.controller;
 
 import java.util.List;
 import java.util.UUID;
@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.nexora.commerce.user.UserNotFoundException;
-import com.nexora.commerce.user.dto.UserDto;
-import com.nexora.commerce.user.service.UserService;
+import com.nexora.commerce.dto.UserDto;
+import com.nexora.commerce.exceptions.UserNotFoundException;
+import com.nexora.commerce.service.UserService;
 
 import jakarta.validation.Valid;
 

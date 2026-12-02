@@ -1,4 +1,4 @@
-package com.nexora.commerce.user.entity;
+package com.nexora.commerce.entity;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -6,10 +6,12 @@ import java.util.UUID;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import com.nexora.commerce.user.enums.UserRole;
+import com.nexora.commerce.enums.UserRole;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -27,8 +29,8 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
-@Table(name = "users")
-public class User {
+@Table(name = "users_table")
+public class UserT {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.UUID)
@@ -46,12 +48,13 @@ public class User {
 
 	@NotBlank
 	private String phone;
-
-	private UserRole role = UserRole.CUSTOMER;
+	
+	@Enumerated(EnumType.STRING)
+	private UserRole role = UserRole.CUSTOMER;;
 
 	@OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
 	@JoinColumn(name = "address_id", referencedColumnName = "id")
-	private Address address;
+	private AddressT address;
 
 	@CreationTimestamp
 	private LocalDateTime createdAt;
@@ -59,7 +62,7 @@ public class User {
 	@UpdateTimestamp
 	private LocalDateTime updatedAt;
 
-	public User(String firstName, String lastName) {
+	public UserT(String firstName, String lastName) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 	}

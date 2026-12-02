@@ -1,4 +1,4 @@
-package com.nexora.commerce.user.enums;
+package com.nexora.commerce.enums;
 
 public enum UserRole {
 
