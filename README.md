@@ -12,8 +12,14 @@ src/
     java/com/nexora/commerce/
       NexoraCommerceApplication.java
       user/
+        controller/
         dto/
         entity/
+        enums/
+        mapper/
+        repository/
+        service/
+        UserNotFoundException.java
     resources/application.properties
   test/
     java/com/nexora/commerce/
