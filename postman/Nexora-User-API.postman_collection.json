@@ -1,0 +1,267 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-1111-4a2b-9c3d-000000000001",
+    "name": "Nexora - User API",
+    "description": "Collection for the Nexora Commerce Platform User API.\n\nBase path: /api/users\nServer: http://localhost:8080 (Spring Boot default, no context path)\nAuth: none (all endpoints are public)\n\nIMPORTANT:\n- The Create User request automatically stores the returned `id` in the collection variable `userId`, so the Get / Update / Delete requests use the freshly created user.\n- `userId` is a UUID.\n- Valid `role` values: CUSTOMER, ADMIN, MERCHANT (uppercase).\n- Required fields: firstName, lastName, email (valid email), phone.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string",
+      "description": "UUID of the user. Auto-populated by the Create User request. Replace manually or run Create User first."
+    }
+  ],
+  "item": [
+    {
+      "name": "Create User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Response contains a user id\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property(\"id\");",
+              "});",
+              "",
+              "// Store the generated UUID so the other requests can use it.",
+              "const body = pm.response.json();",
+              "if (body && body.id) {",
+              "    pm.collectionVariables.set(\"userId\", body.id);",
+              "    console.log(\"Saved userId ->\", body.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Doe\",\n  \"email\": \"jane.doe@example.com\",\n  \"phone\": \"9876543210\",\n  \"role\": \"CUSTOMER\",\n  \"address\": {\n    \"houseNo\": 12,\n    \"street\": \"MG Road\",\n    \"city\": \"Pune\",\n    \"state\": \"MH\",\n    \"country\": \"India\",\n    \"zipcode\": 411001\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        },
+        "description": "Create a new user. Returns 201 Created with the created user (including the generated UUID). Saves the id to the `userId` collection variable."
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is an array of users\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        },
+        "description": "List all users. Returns 200 OK with a JSON array of UserDto."
+      },
+      "response": []
+    },
+    {
+      "name": "Get User By ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Returns the requested user id\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.id).to.eql(pm.collectionVariables.get(\"userId\"));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId}}"
+          ]
+        },
+        "description": "Get a single user by UUID. Returns 200 OK with UserDto, or 404 Not Found if the user does not exist."
+      },
+      "response": []
+    },
+    {
+      "name": "Update User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains updated fields\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property(\"firstName\", \"Janet\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Janet\",\n  \"lastName\": \"Doe\",\n  \"email\": \"jane.doe@example.com\",\n  \"phone\": \"9876543210\",\n  \"role\": \"CUSTOMER\",\n  \"address\": {\n    \"houseNo\": 12,\n    \"street\": \"MG Road\",\n    \"city\": \"Pune\",\n    \"state\": \"MH\",\n    \"country\": \"India\",\n    \"zipcode\": 411001\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId}}"
+          ]
+        },
+        "description": "Update an existing user by UUID. Body uses the same fields as Create User; the UUID comes from the URL, so `id` in the body is not required. Returns 200 OK with the updated UserDto, or 404 if not found."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 204 No Content\", function () {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId}}"
+          ]
+        },
+        "description": "Delete a user by UUID. Returns 204 No Content, or 404 Not Found if the user does not exist. Note: after deleting, the `userId` variable still points at the deleted user."
+      },
+      "response": []
+    }
+  ]
+}
